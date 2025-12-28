@@ -1,4 +1,9 @@
+import { cart } from '../data/cart.js';
+
+   
+
 let productsHTML = '';
+
 
 products.forEach((product) => {
     productsHTML += `
@@ -96,7 +101,7 @@ let matchingItem;
     
     // Hide the "Added" message after 5 seconds
     setTimeout(() => {
-        document.querySelector(`.js-added-to-cart-${productId}`).style.opacity = '1';
+        document.querySelector(`.js-added-to-cart-${productId}`).style.opacity = '0';
     }, 3000);
     
    console.log(cartQuantity);
