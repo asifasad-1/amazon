@@ -1,8 +1,12 @@
- import {cart} from '../data/cart.js';
+import {cart} from '../data/cart.js';
 import {products} from '../data/products.js';
 
 let cartSummaryHTML = '';
 
+// Define the formatCurrency function
+function formatCurrency(amount) {
+    return '$' + parseFloat(amount).toFixed(2);
+}
 
  cart.forEach((cartItem) => {
     const productId = cartItem.productId;
@@ -29,8 +33,8 @@ let cartSummaryHTML = '';
                   ${matchingProduct.name}
                 </div>
                 <div class="product-price">
-                    $${(matchingProduct.priceCents / 100).toFixed(2)}
-                </div>
+                    ${formatCurrency(matchingProduct.priceCents / 100)}
+ </div>
                 <div class="product-quantity">
                   <span>
                     Quantity: <span class="quantity-label">${cartItem.quantity}</span>
@@ -51,7 +55,7 @@ let cartSummaryHTML = '';
 
                 <div class="delivery-option">
                   <input type="radio" class="delivery-option-input"
-                    name="delivery-option-2">
+                    name="delivery-option-${matchingProduct.id}">
                   <div>
                     <div class="delivery-option-date">
                       Tuesday, June 21
@@ -63,7 +67,7 @@ let cartSummaryHTML = '';
                 </div>
                 <div class="delivery-option">
                   <input type="radio" checked class="delivery-option-input"
-                    name="delivery-option-2">
+                    name="delivery-option-${matchingProduct.id}">
                   <div>
                     <div class="delivery-option-date">
                       Wednesday, June 15
@@ -75,7 +79,7 @@ let cartSummaryHTML = '';
                 </div>
                 <div class="delivery-option">
                   <input type="radio" class="delivery-option-input"
-                    name="delivery-option-2">
+                    name="delivery-option-${matchingProduct.id}">
                   <div>
                     <div class="delivery-option-date">
                       Monday, June 13
