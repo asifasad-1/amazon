@@ -1,4 +1,4 @@
-import {cart,removeFromCart} from '../data/cart.js';
+import {cart, removeFromCart, updateQuantity} from '../data/cart.js';
 import {products} from '../data/products.js';
 
 let cartSummaryHTML = '';
@@ -8,17 +8,17 @@ function formatCurrency(amount) {
     return '$' + parseFloat(amount).toFixed(2);
 }
 
- cart.forEach((cartItem) => {
+cart.forEach((cartItem) => {
     const productId = cartItem.productId;
 
     let matchingProduct;
-     products.forEach((product) => {
+    products.forEach((product) => {
         if(product.id === productId){
             matchingProduct = product;
         }
-     });
+    });
      
- cartSummaryHTML +=  `
+    cartSummaryHTML +=  `
 <div class="cart-item-container 
 js-cart-item-container-${matchingProduct.id}">
             <div class="delivery-date">
@@ -35,12 +35,22 @@ js-cart-item-container-${matchingProduct.id}">
                 </div>
                 <div class="product-price">
                     ${formatCurrency(matchingProduct.priceCents / 100)}
- </div>
+                </div>
                 <div class="product-quantity">
-                  <span>
-                    Quantity: <span class="quantity-label">${cartItem.quantity}</span>
-                  </span>
-                  <span class="update-quantity-link link-primary">
+                  <span>Quantity: <span class="quantity-label">${cartItem.quantity}</span></span>
+                  <select class="js-quantity-select" data-product-id="${matchingProduct.id}" style="display: none;">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                  </select>
+                  <span class="update-quantity-link link-primary js-update-link" data-product-id="${matchingProduct.id}">
                     Update
                   </span>
                   <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
@@ -94,7 +104,7 @@ js-cart-item-container-${matchingProduct.id}">
             </div>
           </div>
 `;
- });
+});
 
 document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
 
@@ -105,5 +115,32 @@ document.querySelectorAll('.js-delete-link')
         removeFromCart(productId);
         const container = document.querySelector(`.js-cart-item-container-${productId}`);
         container.remove();
+    });
+});
+
+// Event listener for Update links
+document.querySelectorAll('.js-update-link')
+.forEach((link) => {
+    link.addEventListener('click', () => {
+        const productId = link.dataset.productId;
+        const quantityDiv = link.closest('.product-quantity');
+        const label = quantityDiv.querySelector('.quantity-label');
+        const select = quantityDiv.querySelector('.js-quantity-select');
+        
+        // Hide label, show select
+        label.style.display = 'none';
+        select.style.display = 'inline';
+        select.value = label.textContent; // Set current value
+        
+        // Handle select change
+        const handleChange = () => {
+            const newQuantity = parseInt(select.value);
+            updateQuantity(productId, newQuantity);
+            label.textContent = newQuantity;
+            select.style.display = 'none';
+            label.style.display = 'inline';
+            select.removeEventListener('change', handleChange); // Clean up
+        };
+        select.addEventListener('change', handleChange);
     });
 });
