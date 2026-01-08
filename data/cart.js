@@ -1,67 +1,80 @@
+// ==============================
+// CART DATA (FIXED & SAFE)
+// ==============================
+
 export let cart = JSON.parse(localStorage.getItem('cart'));
 
-if(!cart){
-    cart =[{
-    productId:
-    "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-    quantity: 2,
-},{
-    productId:"15b6fc6f-327a-4ec4-896f-486349e85a3d",
-    quantity: 1,
-}];
+// ✅ DEFAULT CART (ONLY IF localStorage EMPTY)
+if (!cart) {
+  cart = [
+    {
+      // Socks product (correct ID from products.js)
+      productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+      quantity: 2,
+      deliveryOptionId: '2'
+    },
+    {
+      // T-Shirt product (correct ID from products.js)
+      productId: "83d4ca15-0f35-48f5-b7a3-1ea210004f2e",
+      quantity: 1,
+      deliveryOptionId: '2'
+    }
+  ];
 }
 
-function savetoStorage() {
-    localStorage.setItem('cart', JSON.stringify(cart));
+// ==============================
+// SAVE TO LOCAL STORAGE
+// ==============================
+function saveToStorage() {
+  localStorage.setItem('cart', JSON.stringify(cart));
 }
 
+// ==============================
+// ADD TO CART
+// ==============================
 export function addToCart(productId) {
-let matchingItem;
+  let matchingItem;
 
-   cart.forEach((cartItem) => {
-  if(productId === cartItem.productId){
-   matchingItem = cartItem;
-}   
-   });
-
-    if(matchingItem){
-     matchingItem.quantity += 1;
+  cart.forEach((cartItem) => {
+    if (cartItem.productId === productId) {
+      matchingItem = cartItem;
     }
-    else{
-        
+  });
+
+  if (matchingItem) {
+    matchingItem.quantity += 1;
+  } else {
     cart.push({
-        productId: productId,
-        quantity: 1,
+      productId: productId,
+      quantity: 1,
+      deliveryOptionId: '2'
     });
-    }
+  }
 
-    
-    savetoStorage();
-
-
+  saveToStorage();
 }
+
+// ==============================
+// REMOVE FROM CART
+// ==============================
 export function removeFromCart(productId) {
-    const newCart = [];
+  cart = cart.filter((cartItem) => {
+    return cartItem.productId !== productId;
+  });
 
-    cart.forEach((cartItem) => {
-        if(cartItem.productId !== productId){
-            newCart.push(cartItem);
-        
-        }
-    });
-    cart = newCart;
-     
-    savetoStorage();
-
+  saveToStorage();
 }
 
-// New function to update quantity to a specific value
+// ==============================
+// UPDATE QUANTITY
+// ==============================
 export function updateQuantity(productId, newQuantity) {
-    cart.forEach((item) => {
-        if (item.productId === productId) {
-            item.quantity = newQuantity;
-        }
-    });
-    savetoStorage();
+  cart.forEach((cartItem) => {
+    if (cartItem.productId === productId) {
+      cartItem.quantity = newQuantity;
+    }
+  });
+
+  saveToStorage();
 }
 
